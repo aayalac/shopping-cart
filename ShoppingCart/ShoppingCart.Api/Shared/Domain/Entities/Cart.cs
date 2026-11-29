@@ -1,21 +1,26 @@
 namespace ShoppingCart.Api.Shared.Domain.Entities;
 
-public class Cart(
-    Guid id,
-    string code,
-    string userId
-) : Entity(id)
+public class Cart : Entity
 {
-    private Cart(): this(Guid.Empty, string.Empty, string.Empty)
+    private Cart()
     {}
+    private Cart(Guid id, string code, string userId): base(id)
+    {
+        Code = code;
+        UserId = userId;
+    }
 
-    public string Code { get; private set; } = code;
-    public string UserId { get; private set; } = userId;
+    public string? Code { get; private set; } 
+    public string? UserId { get; private set; }
     public ICollection<Item> Items {get;set;} = [];
 
-    public static Cart Create(string code, string userId)
-    {
-        return new Cart(Guid.NewGuid(), code, userId);
-    }
+    // public static Cart Create(string code, string userId)
+    // {
+    //     var cartEntity = new Cart(Guid.NewGuid(), code, userId);
+    //     cartEntity.CreatedBy = userId;
+    //     cartEntity.CreatedOn = DateTime.UtcNow;
+
+    //     return cartEntity;
+    // }
 
 }

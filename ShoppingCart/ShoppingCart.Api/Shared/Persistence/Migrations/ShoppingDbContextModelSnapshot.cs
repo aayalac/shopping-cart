@@ -25,7 +25,6 @@ namespace ShoppingCart.Api.Shared.Persistence.Migrations
                         .HasColumnName("id");
 
                     b.Property<string>("Code")
-                        .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("code");
 
@@ -34,7 +33,7 @@ namespace ShoppingCart.Api.Shared.Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("created_by");
 
-                    b.Property<DateTime>("CreatedOn")
+                    b.Property<DateTime?>("CreatedOn")
                         .HasColumnType("TEXT")
                         .HasColumnName("created_on");
 
@@ -42,12 +41,11 @@ namespace ShoppingCart.Api.Shared.Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("last_modified_by");
 
-                    b.Property<DateTime>("LastModifiedOn")
+                    b.Property<DateTime?>("LastModifiedOn")
                         .HasColumnType("TEXT")
                         .HasColumnName("last_modified_on");
 
                     b.Property<string>("UserId")
-                        .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("user_id");
 
@@ -55,26 +53,6 @@ namespace ShoppingCart.Api.Shared.Persistence.Migrations
                         .HasName("pk_shopping_carts");
 
                     b.ToTable("shopping_carts", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("4caf9693-343b-4f98-bff7-8619838c1627"),
-                            Code = "INIT_CODE",
-                            CreatedBy = "",
-                            CreatedOn = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            LastModifiedOn = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "SYSTEM"
-                        },
-                        new
-                        {
-                            Id = new Guid("e7280281-d8de-493d-b593-dcbd94bb15ea"),
-                            Code = "INIT_PASS",
-                            CreatedBy = "",
-                            CreatedOn = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            LastModifiedOn = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UserId = "SYSTEM"
-                        });
                 });
 
             modelBuilder.Entity("ShoppingCart.Api.Shared.Domain.Entities.Item", b =>
@@ -98,7 +76,7 @@ namespace ShoppingCart.Api.Shared.Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("created_by");
 
-                    b.Property<DateTime>("CreatedOn")
+                    b.Property<DateTime?>("CreatedOn")
                         .HasColumnType("TEXT")
                         .HasColumnName("created_on");
 
@@ -116,7 +94,7 @@ namespace ShoppingCart.Api.Shared.Persistence.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("last_modified_by");
 
-                    b.Property<DateTime>("LastModifiedOn")
+                    b.Property<DateTime?>("LastModifiedOn")
                         .HasColumnType("TEXT")
                         .HasColumnName("last_modified_on");
 
@@ -140,36 +118,6 @@ namespace ShoppingCart.Api.Shared.Persistence.Migrations
                         .HasDatabaseName("ix_items_cart_id");
 
                     b.ToTable("items", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("a6a8bfad-8fb6-450c-860a-8c8881adea24"),
-                            CartId = new Guid("4caf9693-343b-4f98-bff7-8619838c1627"),
-                            Code = "ITEM_CODE",
-                            CreatedBy = "",
-                            CreatedOn = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "MODERNO",
-                            ImageUrl = "",
-                            LastModifiedOn = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "PHONE X",
-                            Price = 15.00m,
-                            Quantity = 10
-                        },
-                        new
-                        {
-                            Id = new Guid("3e77daaf-4bb1-403e-904b-2b161d4322b0"),
-                            CartId = new Guid("4caf9693-343b-4f98-bff7-8619838c1627"),
-                            Code = "ITEM_AM",
-                            CreatedBy = "",
-                            CreatedOn = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "POTENTE",
-                            ImageUrl = "",
-                            LastModifiedOn = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "MACBOOK",
-                            Price = 13.00m,
-                            Quantity = 1
-                        });
                 });
 
             modelBuilder.Entity("ShoppingCart.Api.Shared.Domain.Entities.Item", b =>

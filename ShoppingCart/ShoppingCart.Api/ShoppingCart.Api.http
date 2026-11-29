@@ -48,3 +48,24 @@ Content-Type: application/json
 
 ###
 
+PUT {{ ShoppingCart.Api_HostAddress }}/api/items/CE48B8A7-F0F7-435B-8BE9-06159AEA518D
+Accept: application/json
+Content-Type: application/json
+
+{
+    "productCode": "pZ27Iz41",
+    "quantity": 18
+}
+
+###
+
+DELETE {{ ShoppingCart.Api_HostAddress }}/api/items/CABA6BD4-ECB6-426B-80E0-7C02035E89CE
+Accept: application/json
+
+###
+
+
+GET {{ ShoppingCart.Api_HostAddress }}/api/items/CE48B8A7-F0F7-435B-8BE9-06159AEA518D
+Accept: application/json
+
+###
